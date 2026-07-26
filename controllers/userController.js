@@ -52,10 +52,11 @@ export async function loginUser(req, res) {
                     isEmailVerified: users.isEmailVerified,
                     image: users.image
                 };
-                const token = jwt.sign(payload, JWT_SECRET,{expiresIn : "48h"});
+                const token = jwt.sign(payload,process.env.JWT_SECRET,{expiresIn : "48h"});
                 res.json({
                     message: "User logged in successfully",
-                    token: token
+                    token: token,
+                    isAdmin: users.isAdmin
                 });
             
             } else {

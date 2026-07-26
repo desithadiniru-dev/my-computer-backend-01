@@ -1,7 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
 import userRouter from "./routers/userRouter.js";
-import jwt from "jsonwebtoken";
 import authenticateUser from "./middlewears/authentication.js";
 import productRouter from "./routers/productRouter.js";
 import cors from 'cors';
