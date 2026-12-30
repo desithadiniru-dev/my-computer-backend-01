@@ -1,7 +1,4 @@
 import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 export default function authenticateUser(req,res,next){
 
@@ -16,7 +13,6 @@ export default function authenticateUser(req,res,next){
                     });
                     
                     } else {
-                        console.log("Decoded token:", decoded)
                         req.user = decoded; // Save the decoded user information in req.user
                         next(); // Continue to the next middleware or route
                       }

@@ -1,12 +1,21 @@
 import user from "../models/user.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 export async function createUser(req, res) {
    try {
+    // check if this email is already registered
+    const existingUser = await user.findOne({
+        email: req.body.email
+    });
+
+    if (existingUser != null) {
+        res.status(409).json({
+            message: "Email already registered"
+        });
+        return
+    }
+
     const hashedPassword = bcrypt.hashSync(req.body.password, 10);
     const newUser = new user({
         email: req.body.email,
@@ -17,18 +26,16 @@ export async function createUser(req, res) {
 
     await newUser.save();
 
-    console.log("User created successfully");
-    res.json({
+    res.status(201).json({
         message: "User created successfully"
     });
    } catch (error) {
        console.error("Error creating user:", error.message);
-       res.json({
+       res.status(500).json({
            message: "Error creating user"
        });
    }
 }
-
 export async function loginUser(req, res) {
    try {
        const users = await user.findOne(
@@ -38,6 +45,11 @@ export async function loginUser(req, res) {
         if (users == null) {
             res.status(404).json({
                 message: "User not found",
+            });
+        }
+        else if (users.isBlocked) {
+            res.status(403).json({
+                message: "Your account is blocked. Please contact admin",
             });
         }
         else{
@@ -66,8 +78,9 @@ export async function loginUser(req, res) {
             }
         }
     } catch (error) {
-        console.status(500).log({
-            message: "Error fetching users",
+        console.error("Error logging in:", error.message);
+        res.status(500).json({
+            message: "Error logging in",
         });
     }
 }

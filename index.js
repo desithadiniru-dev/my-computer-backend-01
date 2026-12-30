@@ -31,14 +31,8 @@ app.use(authenticateUser)
 app.use("/api/users", userRouter)
 app.use("/api/products",productRouter)
 
-app.put("/",(req,res)=>{
-    console.log("Put request recieved"); 
-})
+const port = process.env.PORT || 3000
 
-app.delete("/",(req,res)=>{
-    console.log("Delete request recieved");
-})
-
-app.listen(3000,(req,res) => {
-    console.log("Server is running on port 3000");
+app.listen(port,() => {
+    console.log("Server is running on port " + port);
 })
